@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Test for School</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+        }
+        .option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 12px;
+            text-align: center;
+            color: #333;
+        }
+        .option.selected {
+            background: #4CAF50;
+            color: white;
+        }
+        .option:hover {
+            background: #bbb;
+        }
+        .icons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .results {
+            display: none;
+            text-align: center;
+        }
+        .result-line {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 5px 0;
+            font-weight: bold;
+            color: #333;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .note {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) {
+            .options {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .option {
+                width: 40px;
+                height: 40px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fun Personality Test</h1>
+        <div class="icons">
+            <div class="icon">👥</div>
+            <div class="icon">🧠</div>
+            <div class="icon">❤️</div>
+            <div class="icon">📅</div>
+        </div>
+        <p>Welcome! Answer these questions to learn about your personality. It's fun and easy!</p>
+        <div id="questions">
+            <div class="question">
+                <p>Do you like talking and spending time with many people?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you enjoy being alone and having quiet time?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you like learning with real-life examples?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you like imagining new ideas and future things?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>When deciding something, do you think logically?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you care a lot about others’ feelings?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you like finishing work before the deadline?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you like doing things at the last minute sometimes?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you like clear rules and instructions?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>Do you enjoy thinking about ideas more than memorizing facts?</p>
+                <div class="options">
+                    <div class="option" data-value="5">Yes</div>
+                    <div class="option" data-value="4">Probably</div>
+                    <div class="option" data-value="3">Not sure</div>
+                    <div class="option" data-value="2">Probably not</div>
+                    <div class="option" data-value="1">No</div>
+                </div>
+            </div>
+        </div>
+        <button id="submit">Get My Results!</button>
+    </div>
+    <div class="container results" id="results">
+        <h2>Your Personality Results</h2>
+        <div id="result-lines"></div>
+        <div class="note">This test is for educational purposes only.</div>
+    </div>
+
+    <script>
+        const questions = document.querySelectorAll('.question');
+        const submitBtn = document.getElementById('submit');
+        const resultsDiv = document.getElementById('results');
+        const resultLines = document.getElementById('result-lines');
+        let answers = [];
+
+        questions.forEach((q, index) => {
+            const options = q.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    options.forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    answers[index] = parseInt(opt.dataset.value);
+                });
+            });
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (answers.length < 10) {
+                alert('Please answer all questions!');
+                return;
+            }
+            // Calculate scores
+            // Introversion: Q1 (reverse) + Q2
+            let introScore = (6 - answers[0]) + answers[1];
+            // Intuition: Q3 (reverse) + Q4 + Q10
+            let intuitScore = (6 - answers[2]) + answers[3] + answers[9];
+            // Feeling: Q5 (reverse) + Q6
+            let feelScore = (6 - answers[4]) + answers[5];
+            // Judging: Q7 + Q8 (reverse) + Q9
+            let judgeScore = answers[6] + (6 - answers[7]) + answers[8];
+
+            // Determine leans
+            let introLean = introScore > 8 ? 'Introversion' : 'Extroversion';
+            let intuitLean = intuitScore > 10 ? 'ideas and imagination' : 'real-life examples';
+            let feelLean = feelScore > 8 ? 'feelings and care' : 'logic and fairness';
+            let judgeLean = judgeScore > 10 ? 'planning ahead' : 'going with the flow';
+
+            // Results lines
+            resultLines.innerHTML = `
+                <div class="result-line">You lean more towards ${introLean}</div>
+                <div class="result-line">You prefer ${intuitLean}</div>
+                <div class="result-line">You make decisions with ${feelLean}</div>
+                <div class="result-line">You like ${judgeLean}</div>
+                <div class="result-line">Overall, you have a balanced and thoughtful personality</div>
+            `;
+            document.getElementById('questions').style.display = 'none';
+            submitBtn.style.display = 'none';
+            resultsDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
